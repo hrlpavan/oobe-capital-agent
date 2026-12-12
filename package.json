@@ -1,0 +1,23 @@
+{
+  "name": "oobe-capital-agent",
+  "version": "1.0.0",
+  "description": "Policy-Gated Autonomous Solana Capital Agent, MCP Server & Steve Capital Mandate Control Center for OOBE Protocol",
+  "type": "module",
+  "bin": {
+    "oobe-agent-mcp": "./src/mcp.mjs"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "mcp": "node src/mcp.mjs",
+    "test": "node tests/policyEngine.test.mjs"
+  },
+  "keywords": [
+    "solana",
+    "oobe-protocol",
+    "steve-capital",
+    "mcp",
+    "ai-agent",
+    "defi"
+  ],
+  "license": "MIT"
+}

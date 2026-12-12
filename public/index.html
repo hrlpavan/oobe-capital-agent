@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OOBE-Guard | Autonomous Solana Capital Agent &amp; Steve Capital Mandate Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --apple-bg: #f5f5f7; --apple-white: #ffffff; --apple-text-dark: #1d1d1f;
+      --apple-text-sub: #515154; --apple-text-muted: #86868b; --apple-blue: #0071e3;
+      --apple-border: rgba(0, 0, 0, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", monospace;
+      --green: #1e8e3e; --red: #d93025;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-sans); }
+    body { background: var(--apple-bg); color: var(--apple-text-dark); line-height: 1.5; }
+    .apple-ribbon { background: #f5f5f7; border-bottom: 1px solid var(--apple-border); text-align: center; padding: 8px 14px; font-size: 12px; color: var(--apple-text-sub); }
+    .apple-ribbon a { color: var(--apple-blue); text-decoration: none; font-weight: 600; }
+    .apple-nav { min-height: 52px; background: rgba(255,255,255,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--apple-border); position: sticky; top: 0; z-index: 100; }
+    .nav-container { max-width: 1120px; margin: 0 auto; height: 52px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+    .nav-brand { font-weight: 700; font-size: 16px; text-decoration: none; color: var(--apple-text-dark); display: flex; align-items: center; gap: 10px; }
+    .nav-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(0,113,227,0.1); color: var(--apple-blue); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 60px; }
+    .hero h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
+    .hero p { color: var(--apple-text-sub); font-size: 14px; margin-top: 6px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card { background: #fff; border: 1px solid var(--apple-border); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+    .card-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--apple-text-muted); margin: 10px 0 4px; }
+    input, select { width: 100%; padding: 9px 12px; border: 1px solid rgba(0,0,0,0.14); border-radius: 10px; font-size: 13px; }
+    .btn { border: none; border-radius: 980px; padding: 9px 18px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: var(--apple-blue); color: #fff; }
+    .btn-secondary { background: #fff; color: var(--apple-text-dark); border: 1px solid var(--apple-border); }
+    .status-box { padding: 14px; border-radius: 12px; margin-top: 14px; font-family: var(--font-mono); font-size: 12.5px; }
+    .approved { background: rgba(30,142,62,0.1); border: 1px solid rgba(30,142,62,0.3); color: var(--green); }
+    .blocked { background: rgba(217,48,37,0.1); border: 1px solid rgba(217,48,37,0.3); color: var(--red); }
+    pre { background: #f5f5f7; border: 1px solid var(--apple-border); border-radius: 12px; padding: 14px; font-family: var(--font-mono); font-size: 11.5px; white-space: pre-wrap; max-height: 260px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <div class="apple-ribbon">
+    Policy-Gated Capital Agent &amp; MCP Workspace for <a href="https://steve.oobeprotocol.ai" target="_blank" rel="noopener">Steve Capital (OOBE Protocol)</a>
+  </div>
+  <nav class="apple-nav">
+    <div class="nav-container">
+      <a href="/" class="nav-brand"><span>OOBE-Guard</span><span class="nav-badge">Capital Agent + MCP</span></a>
+      <a href="https://steve.oobeprotocol.ai" target="_blank" rel="noopener" class="btn btn-primary">Launch Steve Capital</a>
+    </div>
+  </nav>
+  <main class="container">
+    <section class="hero">
+      <h1>Autonomous Capital Mandate &amp; Policy Gate</h1>
+      <p>Enforce deterministic spending caps, protocol whitelists, liquidity floors, and anti-wash routing rules before executing via SAP MCP or MultiHopper MCP on Solana mainnet.</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-title"><span>1. Test Execution Against Mandate Guardrails</span></div>
+        <label>Protocol (SAP MCP / MultiHopper)</label>
+        <select id="protocol">
+          <option value="jupiter">jupiter</option>
+          <option value="multihopper">multihopper</option>
+          <option value="orca">orca</option>
+          <option value="raydium">raydium</option>
+          <option value="kamino">kamino</option>
+          <option value="unknown-dex">unknown-dex (untrusted)</option>
+        </select>
+        <label>Trade Size (USD) · Max $25</label>
+        <input id="tradeUsd" type="number" value="15" />
+        <label>Spent Today (USD) · Daily Cap $100</label>
+        <input id="spentToday" type="number" value="20" />
+        <label>Pool Liquidity (USD) · Min $50,000</label>
+        <input id="liquidityUsd" type="number" value="120000" />
+        <label>Estimated Slippage (%) · Max 1.5%</label>
+        <input id="slippagePct" type="number" step="0.1" value="0.3" />
+        <div style="margin-top:14px;">
+          <button id="evalBtn" class="btn btn-primary">Evaluate Policy Gate</button>
+        </div>
+        <div id="evalResult" class="status-box approved">Ready — click Evaluate Policy Gate</div>
+      </section>
+
+      <section class="card">
+        <div class="card-title"><span>2. Agent Wallet &amp; Steve Capital Blueprint</span></div>
+        <label>Steve Capital Agent Wallet Address</label>
+        <div style="display:flex;gap:8px;">
+          <input id="walletInput" type="text" placeholder="Paste your Steve Capital Solana wallet..." value="vines1vzrYbzLMRdu58ou5XTby4qAqVRLmqo36NKPTg" />
+          <button id="inspectBtn" class="btn btn-secondary">Inspect</button>
+        </div>
+        <div id="walletSummary" style="margin:12px 0;font-size:13px;color:#515154;">Click Inspect to verify live SOL balance &amp; mainnet tx count.</div>
+        <div class="card-title" style="margin-top:14px;">
+          <span>Steve Capital Config &amp; X Post Template</span>
+          <button id="copyPostBtn" class="btn btn-secondary">Copy X Post</button>
+        </div>
+        <pre id="configBox">Loading blueprint...</pre>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let latestPost = "";
+    async function evaluate() {
+      const qs = new URLSearchParams({
+        protocol: document.getElementById("protocol").value,
+        tradeUsd: document.getElementById("tradeUsd").value,
+        spentTodayUsd: document.getElementById("spentToday").value,
+        liquidityUsd: document.getElementById("liquidityUsd").value,
+        slippagePct: document.getElementById("slippagePct").value,
+      });
+      const res = await fetch(`/api/evaluate?${qs}`);
+      const d = await res.json();
+      const box = document.getElementById("evalResult");
+      box.className = `status-box ${d.approved ? "approved" : "blocked"}`;
+      box.textContent = d.approved
+        ? `APPROVED · $${d.tradeUsd} on ${d.protocol} · Remaining daily budget: $${d.remainingDailyBudgetUsd}`
+        : `BLOCKED · ${d.violations.join(" | ")}`;
+    }
+
+    async function loadConfigAndWallet() {
+      const addr = document.getElementById("walletInput").value.trim();
+      const [cfgRes, walRes] = await Promise.all([
+        fetch(`/api/config?address=${encodeURIComponent(addr)}`),
+        addr ? fetch(`/api/wallet?address=${encodeURIComponent(addr)}`) : Promise.resolve(null),
+      ]);
+      const cfg = await cfgRes.json();
+      latestPost = cfg.submissionPostTemplate;
+      document.getElementById("configBox").textContent = JSON.stringify(cfg, null, 2);
+      if (walRes) {
+        const w = await walRes.json();
+        document.getElementById("walletSummary").innerHTML = w.error
+          ? `<span style="color:#d93025">${w.error}</span>`
+          : `<strong>SOL:</strong> ${w.solBalance} SOL · <strong>Recent Mainnet Txs:</strong> ${w.recentTxCount} (${w.successfulTxCount} succeeded) · <a href="${w.solscanWalletUrl}" target="_blank">Solscan</a>`;
+      }
+    }
+
+    document.getElementById("evalBtn").addEventListener("click", evaluate);
+    document.getElementById("inspectBtn").addEventListener("click", loadConfigAndWallet);
+    document.getElementById("copyPostBtn").addEventListener("click", async () => {
+      if (!latestPost) return;
+      await navigator.clipboard.writeText(latestPost);
+      const b = document.getElementById("copyPostBtn");
+      b.textContent = "Copied!";
+      setTimeout(() => (b.textContent = "Copy X Post"), 1500);
+    });
+
+    evaluate();
+    loadConfigAndWallet();
+  </script>
+</body>
+</html>
